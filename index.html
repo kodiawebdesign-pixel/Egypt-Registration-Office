@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الزراعة | تسجيل المبيدات والأسمدة الزراعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <style>
+        :root {
+            /* نظام الألوان */
+            --primary: #1B5E20;
+            --primary-hover: #134A19;
+            --secondary: #C9A227;
+            --secondary-hover: #B08C1F;
+            --accent: #0F4C81;
+            --background: #F6F8FB;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #E5E7EB;
+            --success: #16A34A;
+            --warning: #F59E0B;
+            --danger: #DC2626;
+            
+            /* نظام الخطوط */
+            --font-heading: 'Cairo', sans-serif;
+            --font-body: 'Tajawal', sans-serif;
+            
+            /* أنيميشن */
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            
+            /* الظلال */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background-color: var(--surface);
+            line-height: 1.6;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar-contact {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .top-bar-contact a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+        
+        .top-bar-contact a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            background-color: var(--surface);
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-fast);
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            right: 0;
+            transition: var(--transition-fast);
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            top: 0;
+            right: 0;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            flex: 1;
+            animation: fadeInLeft 1s ease;
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hero-title {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1s ease;
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            right: 0;
+            animation-delay: 0s;
+            color: var(--primary);
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 50%;
+            left: 0;
+            animation-delay: 1s;
+            color: var(--accent);
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 2s;
+            color: var(--secondary);
+        }
+        
+        .floating-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* KPIs Section */
+        .kpis {
+            padding: 60px 0;
+            background-color: var(--background);
+        }
+        
+        .kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .kpi-card {
+            background-color: var(--surface);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary);
+            transition: var(--transition-medium);
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .kpi-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .kpi-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .kpi-number {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .kpi-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        .services {
+            padding: 80px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-medium);
+            border: 1px solid var(--border);
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .service-icon {
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .service-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+        
+        .service-link:hover {
+            color: var(--primary-hover);
+            gap: 12px;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 80px 0;
+            background-color: var(--background);
+        }
+        
+        .process-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .process-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .process-step:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .step-content {
+            width: 45%;
+            padding: 25px;
+            background-color: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.2rem;
+            top: -25px;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 1;
+        }
+        
+        .step-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        /* Fertilizers Section */
+        .fertilizers {
+            padding: 80px 0;
+        }
+        
+        .fertilizers-highlight {
+            background-color: var(--background);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fertilizers-highlight::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: var(--primary);
+            opacity: 0.05;
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+        
+        .fertilizers-highlight::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            opacity: 0.05;
+            border-radius: 50%;
+            bottom: -75px;
+            left: -75px;
+        }
+        
+        .fertilizers-title {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .fertilizers-description {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Studies Section */
+        .studies {
+            padding: 80px 0;
+            background-color: var(--background);
+        }
+        
+        .studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .study-card {
+            background-color: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-medium);
+        }
+        
+        .study-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .study-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            padding: 25px;
+            color: white;
+            text-align: center;
+        }
+        
+        .study-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .study-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        
+        .study-content {
+            padding: 25px;
+        }
+        
+        .study-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .study-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .study-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .study-features i {
+            color: var(--success);
+        }
+        
+        /* Trust Section */
+        .trust {
+            padding: 80px 0;
+        }
+        
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .trust-logo {
+            width: 120px;
+            height: 80px;
+            background-color: var(--background);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+        
+        .trust-logo:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: var(--surface);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+        
+        .faq-question:hover {
+            background-color: var(--background);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition-medium);
+            background-color: var(--surface);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 300px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1F2937;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .footer-logo-text {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+        
+        .footer-about {
+            color: #D1D5DB;
+            line-height: 1.8;
+        }
+        
+        .footer-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #D1D5DB;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(-5px);
+        }
+        
+        .footer-contact {
+            list-style: none;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #D1D5DB;
+        }
+        
+        .footer-contact i {
+            color: var(--secondary);
+            width: 20px;
+        }
+        
+        .footer-map {
+            height: 200px;
+            background-color: #374151;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+        
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: var(--transition-medium);
+            text-decoration: none;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #128C7E;
+        }
+        
+        .floating-phone {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: var(--transition-medium);
+            text-decoration: none;
+        }
+        
+        .floating-phone:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-hover);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .process-timeline::before {
+                right: 30px;
+            }
+            
+            .process-step {
+                flex-direction: row !important;
+                justify-content: flex-start;
+            }
+            
+            .step-content {
+                width: calc(100% - 80px);
+                margin-right: 80px;
+            }
+            
+            .step-number {
+                right: 30px;
+                transform: translateX(50%);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 100px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--surface);
+                width: 100%;
+                max-width: 300px;
+                padding: 30px;
+                box-shadow: var(--shadow-lg);
+                border-radius: 0 0 0 16px;
+                transition: var(--transition-medium);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpis-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .kpis-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-content {
+                width: calc(100% - 60px);
+                margin-right: 60px;
+            }
+            
+            .floating-whatsapp, .floating-phone {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .floating-phone {
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-contact">
+                <a href="tel:+201149797974">
+                    <i class="fas fa-phone"></i>
+                    <span>01149797974</span>
+                </a>
+                <a href="https://wa.me/201149797974" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتساب</span>
+                </a>
+            </div>
+            <div class="top-bar-contact">
+                <a href="tel:+2033682448">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>033682448</span>
+                </a>
+                <span>٣٤ بابراج الاطباء، فيروزة سموحة، الاسكندرية</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌱</div>
+                <div class="logo-text">شركة <span>الزراعة</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#process">خطوات العمل</a></li>
+                    <li><a href="#fertilizers">تسجيلات الأسمدة</a></li>
+                    <li><a href="#studies">الدراسات التسويقية</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contact" class="cta-button">اطلب استشارة</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    مكتب تسجيلات مصر
+                    <br>
+                    <span>متخصصون في خدمات تسجيل المبيدات والأسمدة الزراعية</span>
+                </h1>
+                <p class="hero-description">
+                    نقدم خدمات متكاملة لتسجيل المبيدات والأسمدة الزراعية داخل مصر، مع متابعة دقيقة للملف طوال فترة التسجيل حتى استلام الشهادة، بالإضافة إلى الموافقات الاستيرادية، والبرامج التجريبية، وتجهيز الملفات والدراسات التسويقية.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/201149797974" target="_blank" class="cta-button btn-primary">
+                        <i class="fab fa-whatsapp"></i> تواصل واتساب
+                    </a>
+                    <a href="#services" class="cta-button btn-outline">استعرض الخدمات</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="image-container">
+                    <div class="floating-element">
+                        <i class="fas fa-file-certificate floating-icon"></i>
+                        <span>شهادات التسجيل</span>
+                    </div>
+                    <div class="floating-element">
+                        <i class="fas fa-leaf floating-icon"></i>
+                        <span>تحاليل معتمدة</span>
+                    </div>
+                    <div class="floating-element">
+                        <i class="fas fa-seedling floating-icon"></i>
+                        <span>تقارير فنية</span>
+                    </div>
+                    <div style="width: 100%; height: 400px; background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 8rem; color: rgba(255,255,255,0.2);">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs Section -->
+    <section class="kpis">
+        <div class="container">
+            <div class="kpis-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="kpi-number">100%</div>
+                    <div class="kpi-text">متابعة التسجيلات حتى الشهادة</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="kpi-number">500+</div>
+                    <div class="kpi-text">موافقات استيرادية</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="kpi-number">300+</div>
+                    <div class="kpi-text">برامج تجريبية</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-number">27</div>
+                    <div class="kpi-text">دراسات تسويقية بالمحافظات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا المتخصصة</h2>
+            <p class="section-subtitle">نقدم مجموعة متكاملة من الخدمات المتخصصة في مجال تسجيل المبيدات والأسمدة الزراعية لضمان نجاح أعمالكم</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">متابعة التسجيلات الزراعية حتى استلام الشهادة</h3>
+                        <p class="service-description">متابعة كاملة لملف التسجيل من البداية حتى الحصول على الشهادة النهائية مع تحديث دوري بالمراحل.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">متابعة البرامج التجريبية</h3>
+                        <p class="service-description">تخطيط وتنفيذ ومتابعة البرامج التجريبية للمبيدات والأسمدة وفق المعايير القياسية المصرية.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">الحصول على موافقات استيرادية</h3>
+                        <p class="service-description">تسهيل إجراءات الحصول على الموافقات الاستيرادية للمواد الزراعية من الجهات المختصة.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">نقل مركبات من شركة إلى أخرى</h3>
+                        <p class="service-description">خدمات نقل تسجيلات المركبات الزراعية بين الشركات مع إكمال الإجراءات القانونية المطلوبة.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">تجهيز ملفات التسجيل</h3>
+                        <p class="service-description">إعداد وتجهيز الملفات الفنية والإدارية المطلوبة لتسجيل المبيدات والأسمدة بكفاءة عالية.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">وكالات أجنبية / شركات مصرية (حصري)</h3>
+                        <p class="service-description">تمثيل حصري للشركات الأجنبية في مصر والعكس مع تقديم خدمات متكاملة للتسجيل والتسويق.</p>
+                        <a href="#" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <h2 class="section-title">رحلة العمل معنا</h2>
+            <p class="section-subtitle">خطوات منهجية واضحة تضمن إنجاز ملفاتكم بدقة وفي أسرع وقت ممكن</p>
+            
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-content">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">استلام البيانات والمتطلبات</h3>
+                        <p>نستلم منكم كافة البيانات والمستندات المطلوبة لبدء عملية التسجيل ونقوم بمراجعتها بشكل أولي.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">تجهيز الملف ومراجعته</h3>
+                        <p>نقوم بإعداد الملف الفني والإداري بالكامل ومراجعته بدقة قبل التقديم للجهات المختصة.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">تقديم ومتابعة الجهات المختصة</h3>
+                        <p>نقدم الملف للجهات المعنية ونتابع مراحله بشكل دوري حتى الانتهاء من كافة الإجراءات.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">متابعة التجارب/الموافقات حسب الحالة</h3>
+                        <p>نتابع إجراء التجارب الميدانية أو الحصول على الموافقات المطلوبة حسب نوع المنتج.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <div class="step-number">5</div>
+                        <h3 class="step-title">استلام الشهادة وإغلاق الملف</h3>
+                        <p>نستلم شهادة التسجيل النهائية ونوفر لكم نسخاً معتمدة منها مع تقرير ختامي عن العمل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fertilizers Section -->
+    <section class="fertilizers" id="fertilizers">
+        <div class="container">
+            <div class="fertilizers-highlight">
+                <h2 class="fertilizers-title">قسم خاص لتسجيلات الأسمدة</h2>
+                <p class="fertilizers-description">
+                    نقدم خدمة متخصصة ومستقلة لتسجيل الأسمدة الزراعية بأنواعها (عضوية، كيماوية، حيوية) مع متابعة شاملة لجميع الإجراءات الفنية والقانونية حتى الحصول على شهادة التسجيل النهائية.
+                </p>
+                <a href="#" class="cta-button">تفاصيل تسجيل الأسمدة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studies Section -->
+    <section class="studies" id="studies">
+        <div class="container">
+            <h2 class="section-title">الدراسات التسويقية</h2>
+            <p class="section-subtitle">دراسات ميدانية شاملة تساعدكم في اتخاذ القرارات التسويقية الصحيحة</p>
+            
+            <div class="studies-grid">
+                <div class="study-card">
+                    <div class="study-header">
+                        <div class="study-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h3 class="study-title">دراسات مزارع وتجار بالمحافظات المصرية</h3>
+                    </div>
+                    <div class="study-content">
+                        <p>دراسات ميدانية شاملة تغطي كافة المحافظات المصرية لتحديد احتياجات المزارعين والتجار وأنماط الشراء.</p>
+                        <ul class="study-features">
+                            <li><i class="fas fa-check-circle"></i> تغطية 27 محافظة مصرية</li>
+                            <li><i class="fas fa-check-circle"></i> تحليل أنماط الشراء والاستخدام</li>
+                            <li><i class="fas fa-check-circle"></i> تحديد احتياجات السوق المحلي</li>
+                            <li><i class="fas fa-check-circle"></i> تقارير مفصلة مع توصيات عملية</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="width: 100%; text-align: center;">اطلب دراسة</a>
+                    </div>
+                </div>
+                
+                <div class="study-card">
+                    <div class="study-header">
+                        <div class="study-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="study-title">دراسات لجميع المركبات المسجلة بمصر</h3>
+                    </div>
+                    <div class="study-content">
+                        <p>تحليل شامل للمركبات المسجلة في مصر من حيث المبيعات والتوزيع الجغرافي وحصة السوق والمنافسة.</p>
+                        <ul class="study-features">
+                            <li><i class="fas fa-check-circle"></i> قاعدة بيانات شاملة للمركبات المسجلة</li>
+                            <li><i class="fas fa-check-circle"></i> تحليل حصة السوق والمنافسين</li>
+                            <li><i class="fas fa-check-circle"></i> توقعات نمو السوق والفرص المتاحة</li>
+                            <li><i class="fas fa-check-circle"></i> خرائط توزيع جغرافي للمبيعات</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="width: 100%; text-align: center;">استعرض البيانات</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust">
+        <div class="container">
+            <h2 class="section-title">يثق بنا العملاء</h2>
+            <p class="section-subtitle">نفخر بثقة الشركات والمؤسسات الزراعية الرائدة في مصر والشرق الأوسط</p>
+            
+            <div class="trust-logos">
+                <div class="trust-logo">وزارة الزراعة</div>
+                <div class="trust-logo">مركز البحوث الزراعية</div>
+                <div class="trust-logo">الهيئة العامة للخدمات البيطرية</div>
+                <div class="trust-logo">الإدارة المركزية للمبيدات</div>
+                <div class="trust-logo">الشركة المصرية للأسمدة</div>
+            </div>
+            
+            <div class="faq">
+                <h2 class="section-title" style="margin-bottom: 40px;">الأسئلة الشائعة</h2>
+                
+                <div class="faq-item" id="faq1">
+                    <div class="faq-question" onclick="toggleFaq(1)">
+                        كم تستغرق عملية تسجيل المبيد الجديد؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        تتراوح مدة تسجيل المبيد الجديد بين 6 إلى 18 شهراً حسب نوع المنتج واكتمال الملف الفني ونتائج التجارب الميدانية. نوفر متابعة مستمرة لتسريع الإجراءات قدر الإمكان.
+                    </div>
+                </div>
+                
+                <div class="faq-item" id="faq2">
+                    <div class="faq-question" onclick="toggleFaq(2)">
+                        ما هي المستندات المطلوبة لتسجيل الأسمدة؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        تشمل المستندات المطلوبة: شهادة المنشأ، شهادة التحليل، المواصفات القياسية، البيانات الفنية، تقارير السمية، وغيرها. نوفر قائمة مفصلة حسب نوع السمدة ونرشدكم في تجهيزها.
+                    </div>
+                </div>
+                
+                <div class="faq-item" id="faq3">
+                    <div class="faq-question" onclick="toggleFaq(3)">
+                        هل تقدمون خدمات للشركات الأجنبية؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نعم، نقدم خدمات متكاملة للشركات الأجنبية تشمل التمثيل الحصري في مصر، تسجيل المنتجات، المتابعة مع الجهات الحكومية، والدراسات التسويقية. لدينا فريق متخصص في التعامل مع الشركات الدولية.
+                    </div>
+                </div>
+                
+                <div class="faq-item" id="faq4">
+                    <div class="faq-question" onclick="toggleFaq(4)">
+                        كيف تختلف خدماتكم عن المكاتب الأخرى؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نتميز بخبرة أكثر من 15 عاماً في المجال، فريق متخصص في كل نوع من المنتجات، متابعة شخصية للملف حتى النهاية، شبكة علاقات واسعة مع الجهات الحكومية، وتقارير متابعة دورية للعميل.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">جاهز تبدأ ملفك؟</h2>
+            <p class="cta-description">اتصل بنا الآن للحصول على استشارة مجانية وتقييم أولي لملفك. فريقنا متاح للرد على استفساراتكم على مدار الساعة.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/201149797974" target="_blank" class="cta-button" style="background-color: #25D366;">
+                    <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                </a>
+                <a href="tel:+201149797974" class="cta-button" style="background-color: var(--surface); color: var(--primary);">
+                    <i class="fas fa-phone"></i> اتصل بنا الآن
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">🌱</div>
+                        <div class="footer-logo-text">شركة الزراعة</div>
+                    </div>
+                    <p class="footer-about">
+                        مكتب تسجيلات مصر متخصص في خدمات تسجيل المبيدات والأسمدة الزراعية داخل مصر، مع متابعة دقيقة للملف طوال فترة التسجيل حتى استلام الشهادة، بالإضافة إلى الموافقات الاستيرادية، والبرامج التجريبية، وتجهيز الملفات والدراسات التسويقية.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                        <li><a href="#process"><i class="fas fa-chevron-left"></i> خطوات العمل</a></li>
+                        <li><a href="#fertilizers"><i class="fas fa-chevron-left"></i> تسجيلات الأسمدة</a></li>
+                        <li><a href="#studies"><i class="fas fa-chevron-left"></i> الدراسات التسويقية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>٣٤ بابراج الاطباء، فيروزة سموحة، الاسكندرية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>01149797974</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>033682448</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@sharafagro.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>ساعات العمل: الأحد - الخميس 9 صباحاً - 5 مساءً</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">الموقع على الخريطة</h3>
+                    <div class="footer-map">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--secondary);"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © شركة الزراعة 2026 </p>
+                                <p>  تصميم وتطوير متخصص لمواقع الخدمات الزراعية بواسطة kodia web design </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/201149797974" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="tel:+201149797974" class="floating-phone">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // FAQ Toggle Function
+        function toggleFaq(id) {
+            const faqItem = document.getElementById(`faq${id}`);
+            faqItem.classList.toggle('active');
+        }
+        
+        // Animate elements on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .kpi-card, .study-card, .process-step');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Set initial state for animation
+        document.querySelectorAll('.service-card, .kpi-card, .study-card, .process-step').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Run animation on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Counter animation for KPIs
+        function animateCounters() {
+            const counters = document.querySelectorAll('.kpi-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                const increment = target / speed;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + (counter.textContent.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 10);
+                    } else {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Trigger counter animation when KPIs section is visible
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        const kpisSection = document.querySelector('.kpis');
+        if (kpisSection) {
+            observer.observe(kpisSection);
+        }
+    </script>
+</body>
+</html>
